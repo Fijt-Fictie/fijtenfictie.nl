@@ -37,7 +37,7 @@
         body: JSON.stringify(payload),
       });
 
-      globalThis["statusEl-{{ $variant }}"].textContent = response.ok ? "Aangemeld!" : "Kan niet aanmelden.";
+      globalThis["statusEl-{{ $variant }}"].textContent = response.ok ? "Bevestig in je mailbox!" : "Kan niet aanmelden.";
     });
   </script>
   {{- else }}
