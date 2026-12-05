@@ -16,11 +16,30 @@
     {{- end }}
   </div>
   {{- if site.Params.newsletterFormAction }}
-  <form class="newsletter-form" method="post" action="{{ site.Params.newsletterFormAction }}">
+  <form id="newsletter-form-{{ $variant }}" class="newsletter-form" method="post" action="{{ site.Params.newsletterFormAction }}">
     <label class="visually-hidden" for="newsletter-email-{{ $variant }}">E-mailadres</label>
     <input type="email" name="{{ site.Params.newsletterFieldName | default "email" }}" id="newsletter-email-{{ $variant }}" required autocomplete="email" placeholder="{{ .placeholder | default "Jouw e-mailadres" }}">
     <button class="button" type="submit">{{ .buttonLabel | default "Aanmelden" }}</button>
+    <p id="status-{{ $variant }}"></p>
   </form>
+  <script>
+    globalThis["form-{{ $variant }}"] = document.getElementById("newsletter-form-{{ $variant }}");
+    globalThis["statusEl-{{ $variant }}"] = document.getElementById("status-{{ $variant }}");
+
+    globalThis["form-{{ $variant }}"].addEventListener("submit", async (event) => {
+      event.preventDefault();
+      globalThis["statusEl-{{ $variant }}"].textContent = "Aanmelden...";
+
+      const payload = Object.fromEntries(new FormData(globalThis["form-{{ $variant }}"]));
+      const response = await fetch(globalThis["form-{{ $variant }}"].action, {
+        method: globalThis["form-{{ $variant }}"].method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      globalThis["statusEl-{{ $variant }}"].textContent = response.ok ? "Aangemeld!" : "Kan niet aanmelden.";
+    });
+  </script>
   {{- else }}
   <div class="newsletter-form newsletter-form--disabled">
     <span class="newsletter-fake-input">{{ .placeholder | default "Jouw e-mailadres" }}</span>

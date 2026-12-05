@@ -34,7 +34,7 @@ buildFuture = true
 
   # TODO: nog geen nieuwsbrief-dienst (ESP) gekozen. Vul hier de form-action
   # URL in zodra die bekend is — de knoppen worden dan automatisch actief.
-  newsletterFormAction = ""
+  newsletterFormAction = "https://api.fijtenfictie.nl/api/v1/optin"
   # Veldnaam die de ESP verwacht (bv. Mailchimp wil "EMAIL"). Pas dit samen
   # met newsletterFormAction aan zodra er een dienst gekozen is.
   newsletterFieldName = "email"
